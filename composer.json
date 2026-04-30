@@ -15,7 +15,7 @@
     "minimum-stability": "stable",
     "require": {
         "php": "^7.4|^8.0",
-        "guzzlehttp/guzzle": ">=6.0",
+        "guzzlehttp/guzzle": "^7.0",
         "aws/aws-sdk-php": ">=3.0"
     },
     "require-dev": {
