@@ -5,12 +5,12 @@ This package is a fork of ellaisys/aws-cognito but has undergone major changes a
 both PHP and Laravel.
 
 ![Latest Version on Packagist](https://img.shields.io/packagist/v/bluefyn-international/aws-cognito?style=flat-square)
-![Release Date](https://img.shields.io/github/release-date/bluefyn-international/aws-cognito?style=flat-square)
+![Release Date](https://img.shields.io/github/release-date/nathan-james-usa-inc/aws-cognito?style=flat-square)
 ![Total Downloads](https://img.shields.io/packagist/dt/bluefyn-international/aws-cognito?style=flat-square)
 ![APM](https://img.shields.io/packagist/l/bluefyn-international/aws-cognito?style=flat-square)
 
 
-This package provides a simple way to use AWS Cognito authentication in Laravel 8.x for Web and API Auth Drivers.
+This package provides AWS Cognito authentication in Laravel for web and API guards.
 The idea of this package, and some of the code, is based on the package from Pod-Point which you can find here: [Pod-Point/laravel-cognito-auth](https://github.com/Pod-Point/laravel-cognito-auth), [black-bits/laravel-cognito-auth](https://github.com/black-bits/laravel-cognito-auth) and [tymondesigns/jwt-auth](https://github.com/tymondesigns/jwt-auth).
 
 We decided to use it and contribute it to the community as a package, that encourages standardised use and a RAD tool 
@@ -40,18 +40,15 @@ SLAs or timelines._
 
 ## Installation
 
-### Compatability
+### Compatibility
 
-|PHP Version|Support|
-|-|-|
-|7.4|Yes|
-|8.0|Untested|
-|8.1|Untested|
+| Laravel | Minimum PHP |
+| --- | --- |
+| 9.x and 10.x | 8.1 |
+| 11.x and 12.x | 8.2 |
+| 13.x | 8.3 |
 
-|Laravel Version|Support|
-|-|-|
-|7.x|Untested|
-|8.x|Yes|
+The package requires PHP 8.x. Composer selects an AWS SDK 3.x release that supports your PHP version.
 
 ### Composer
 You can install the package via composer.
@@ -407,7 +404,7 @@ If you discover any security related issues, please add it to the issue tracker.
 
 ## Credits
 
-- [Bluefyn-Internationl](https://github.com/bluefyn-international)
+- [Nathan James](https://github.com/nathan-james-usa-inc)
 - [EllaiSys Team](https://github.com/ellaisys) (Original creators)
 - [Amit Dhongde](https://github.com/amitdhongde)
 
