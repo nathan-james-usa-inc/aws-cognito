@@ -31,6 +31,11 @@ use Illuminate\Support\Facades\Log;
 class CognitoTokenGuard extends TokenGuard
 {
     /**
+     * @var Authenticatable|null
+     */
+    public $lastAttempted;
+
+    /**
      * Username key.
      *
      * @var \string
@@ -63,16 +68,17 @@ class CognitoTokenGuard extends TokenGuard
     /**
      * CognitoTokenGuard constructor.
      *
-     * @param $callback
-     * @param AwsCognitoClient $client
-     * @param Request          $request
-     * @param UserProvider     $provider
+     * @param AwsCognito        $cognito
+     * @param AwsCognitoClient  $client
+     * @param Request           $request
+     * @param UserProvider|null $provider
+     * @param string            $keyUsername
      */
     public function __construct(
         AwsCognito $cognito,
         AwsCognitoClient $client,
         Request $request,
-        UserProvider $provider = null,
+        ?UserProvider $provider = null,
         string $keyUsername = 'email'
     ) {
         $this->cognito = $cognito;
@@ -214,10 +220,8 @@ class CognitoTokenGuard extends TokenGuard
     private function login($user)
     {
         if (! empty($this->claim)) {
-
             //Save the claim if it matches the Cognito Claim
             if ($this->claim instanceof AwsCognitoClaim) {
-
                 //Set Token
                 $this->setToken();
             }
@@ -277,7 +281,6 @@ class CognitoTokenGuard extends TokenGuard
      */
     public function user()
     {
-
         //Check if the user exists
         if (! is_null($this->user)) {
             return $this->user;

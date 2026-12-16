@@ -13,10 +13,8 @@ namespace BluefynInternational\Cognito\Auth;
 
 use BluefynInternational\Cognito\AwsCognitoClient;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Password;
-
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Validator;
-
 use Illuminate\Validation\ValidationException;
 
 trait ResetsPasswords
@@ -24,10 +22,10 @@ trait ResetsPasswords
     /**
      * Reset the given user's password.
      *
-     * @param \Illuminate\Http\Request|Illuminate\Support\Collection $request
-     * @param string                                                 $paramUsername
-     * @param string                                                 $paramToken
-     * @param string                                                 $passwordNew
+     * @param Request|Collection $request
+     * @param string             $paramUsername
+     * @param string             $paramToken
+     * @param string             $passwordNew
      *
      * @return \Illuminate\Http\RedirectResponse
      */
@@ -37,14 +35,14 @@ trait ResetsPasswords
         string $paramToken = 'token',
         string $passwordNew = 'password'
     ) {
+        if (! $request instanceof Request && ! $request instanceof Collection) {
+            throw new \InvalidArgumentException();
+        }
+
         $validator = Validator::make($request->all(), $this->rules());
 
         if ($validator->fails()) {
             throw new ValidationException($validator);
-        }
-
-        if (! $request instanceof Collection) {
-            throw new \InvalidArgumentException();
         }
 
         //Create AWS Cognito Client

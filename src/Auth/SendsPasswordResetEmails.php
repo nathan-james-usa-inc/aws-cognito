@@ -45,7 +45,7 @@ trait SendsPasswordResetEmails
         if ($response) {
             if ($resetTypeCode) {
                 return redirect(route('cognito.form.reset.password.code'))
-                    ->withInput($request->only($usernameKey))
+                    ->withInput($request->only($usernameKey)->all())
                     ->with('success', true);
             } else {
                 return redirect(route('welcome'))
@@ -53,7 +53,7 @@ trait SendsPasswordResetEmails
             }
         } else {
             return redirect()->back()
-                ->withInput($request->only($usernameKey))
+                ->withInput($request->only($usernameKey)->all())
                 ->withErrors([$usernameKey => 'cognito.invalid_user']);
         }
     }

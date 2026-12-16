@@ -194,18 +194,28 @@ class CognitoSessionGuard extends SessionGuard implements StatefulGuard
         ?string $deviceKey = null,
         ?array $clientMetadata = null
     ) : ?string {
-        $refreshToken = $refreshToken ?? session(config('AWS_COGNITO_SESSION_REFRESH_TOKEN_KEY'));
+        $refreshToken = $refreshToken ?? $this->getSession()->get(config('cognito.session_refresh_token_key'));
+
+        if ($refreshToken === null) {
+            return null;
+        }
 
         try {
             $result = $this->client->adminInitiateAuthByToken($refreshToken, $secretHash, $deviceKey, $clientMetadata);
-            $result['AuthenticationResult']['RefreshToken'] = $refreshToken;
         } catch (Exception $e) {
             return null;
         }
 
+        if (! isset($result['AuthenticationResult']['AccessToken'])) {
+            return null;
+        }
+
+        $tokens = $result['AuthenticationResult'];
+        $tokens['RefreshToken'] = $refreshToken;
+        $result['AuthenticationResult'] = $tokens;
         $this->parseAuthenticationResult($result);
 
-        return $result['AuthenticationResult']['RefreshToken'] ?? null;
+        return $refreshToken;
     }
 
     /**
@@ -215,9 +225,9 @@ class CognitoSessionGuard extends SessionGuard implements StatefulGuard
      */
     public function getUserByToken(?string $accessToken = null)
     {
-        $accessToken = $accessToken ?? session()->get(config('cognito.session_access_token_key'));
+        $accessToken = $accessToken ?? $this->getSession()->get(config('cognito.session_access_token_key'));
 
-        return $this->client->getUserByToken($accessToken);
+        return $accessToken === null ? null : $this->client->getUserByToken($accessToken);
     }
 
     /**

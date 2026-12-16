@@ -13,6 +13,7 @@ namespace BluefynInternational\Cognito\Auth;
 
 use BluefynInternational\Cognito\AwsCognitoClient;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Validator;
 
 trait VerifiesEmails
 {
@@ -23,28 +24,28 @@ trait VerifiesEmails
      */
     public function verify(Collection $request)
     {
-        $validator = Validator::make($request, [
+        Validator::make($request->all(), [
             'email'             => 'required|email',
             'confirmation_code' => 'required|numeric',
-        ]);
+        ])->validate();
 
         $response = app()->make(AwsCognitoClient::class)->confirmUserSignUp($request['email'], $request['confirmation_code']);
 
         if ($response == 'validation.invalid_user') {
             return redirect()->back()
-                ->withInput($request->only('email'))
+                ->withInput($request->only('email')->all())
                 ->withErrors(['email' => 'cognito.validation.invalid_user']);
         }
 
         if ($response == 'validation.invalid_token') {
             return redirect()->back()
-                ->withInput($request->only('email'))
+                ->withInput($request->only('email')->all())
                 ->withErrors(['confirmation_code' => 'cognito.validation.invalid_token']);
         }
 
         if ($response == 'validation.exceeded') {
             return redirect()->back()
-                ->withInput($request->only('email'))
+                ->withInput($request->only('email')->all())
                 ->withErrors(['confirmation_code' => 'cognito.validation.exceeded']);
         }
 

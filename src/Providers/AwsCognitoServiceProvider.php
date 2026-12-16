@@ -53,6 +53,7 @@ class AwsCognitoServiceProvider extends ServiceProvider
         //Register configuration
         $this->mergeConfigFrom($path, 'cognito');
 
+        // Laravel 9 requires a manual call. This provider also owns register() on Laravel 10+.
         $this->registerPolicies();
 
         //Register facades
@@ -163,18 +164,18 @@ class AwsCognitoServiceProvider extends ServiceProvider
      */
     protected function extendWebAuthGuard()
     {
-        Auth::extend('cognito-session', function (Application $app, $name, array $config) {
+        Auth::extend('cognito-session', static function (Application $app, $name, array $config) {
             $guard = new CognitoSessionGuard(
                 $name,
-                $client = $app->make(AwsCognitoClient::class),
+                $app->make(AwsCognitoClient::class),
                 $app['auth']->createUserProvider($config['provider']),
                 $app['session.store'],
                 $app['request'],
             );
 
-            $guard->setCookieJar($this->app['cookie']);
-            $guard->setDispatcher($this->app['events']);
-            $guard->setRequest($this->app->refresh('request', $guard, 'setRequest'));
+            $guard->setCookieJar($app['cookie']);
+            $guard->setDispatcher($app['events']);
+            $guard->setRequest($app->refresh('request', $guard, 'setRequest'));
 
             return $guard;
         });
@@ -188,12 +189,12 @@ class AwsCognitoServiceProvider extends ServiceProvider
      */
     protected function extendApiAuthGuard()
     {
-        Auth::extend('cognito-token', function (Application $app, $name, array $config) {
+        Auth::extend('cognito-token', static function (Application $app, $name, array $config) {
             $guard = new CognitoTokenGuard(
                 $app['bluefyninternational.aws.cognito'],
-                $client = $app->make(AwsCognitoClient::class),
+                $app->make(AwsCognitoClient::class),
                 $app['request'],
-                Auth::createUserProvider($config['provider']),
+                $app['auth']->createUserProvider($config['provider']),
             );
 
             $guard->setRequest($app->refresh('request', $guard, 'setRequest'));
