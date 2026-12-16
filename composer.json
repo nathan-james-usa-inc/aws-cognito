@@ -4,7 +4,7 @@
     "keywords": ["php", "laravel", "aws", "cognito", "auth", "authentication", "oauth", "user pool"],
     "type": "library",
     "license": "MIT",
-    "homepage": "https://github.com/bluefyn-international/aws-cognito",
+    "homepage": "https://github.com/nathan-james-usa-inc/aws-cognito",
     "authors": [
         {
             "name": "Bluefyn International",
@@ -14,13 +14,15 @@
     "prefer-stable": true,
     "minimum-stability": "stable",
     "require": {
-        "php": "^7.4|^8.0",
-        "guzzlehttp/guzzle": ">=6.0",
-        "aws/aws-sdk-php": ">=3.0"
+        "php": "^8.1",
+        "aws/aws-sdk-php": "^3.0",
+        "guzzlehttp/guzzle": "^7.4 || ^8.0",
+        "laravel/framework": "^9.0|^10.0|^11.0|^12.0|^13.0"
     },
     "require-dev": {
-        "phpunit/phpunit": ">=9.0",
-        "friendsofphp/php-cs-fixer": "^2.17"
+        "friendsofphp/php-cs-fixer": "^3",
+        "orchestra/testbench": "^7.0|^8.0|^9.0|^10.0|^11.0",
+        "phpunit/phpunit": ">=9.0"
     },
     "autoload": {
         "psr-4": {
