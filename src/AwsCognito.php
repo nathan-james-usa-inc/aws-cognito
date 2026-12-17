@@ -9,47 +9,47 @@
  * file that was distributed with this source code.
  */
 
-namespace BluefynInternational\Cognito;
+namespace NathanJamesUsaInc\Cognito;
 
-use BluefynInternational\Cognito\Exceptions\AwsCognitoException;
-use BluefynInternational\Cognito\Exceptions\InvalidTokenException;
-use BluefynInternational\Cognito\Http\Parser\Parser;
 use Illuminate\Contracts\Auth\Authenticatable;
+use NathanJamesUsaInc\Cognito\Exceptions\AwsCognitoException;
+use NathanJamesUsaInc\Cognito\Exceptions\InvalidTokenException;
+use NathanJamesUsaInc\Cognito\Http\Parser\Parser;
 
 class AwsCognito
 {
     /**
      * The authentication provider.
      *
-     * @var \BluefynInternational\Cognito\Contracts\Providers\Auth
+     * @var \NathanJamesUsaInc\Cognito\Contracts\Providers\Auth
      */
     protected $auth;
 
     /**
      * Aws Cognito Manager.
      *
-     * @var \BluefynInternational\Cognito\AwsCognitoManager
+     * @var \NathanJamesUsaInc\Cognito\AwsCognitoManager
      */
     protected $manager;
 
     /**
      * The HTTP parser.
      *
-     * @var \BluefynInternational\Cognito\Http\Parser\Parser
+     * @var \NathanJamesUsaInc\Cognito\Http\Parser\Parser
      */
     protected $parser;
 
     /**
      * The AwsCognito Claim token.
      *
-     * @var \BluefynInternational\Cognito\AwsCognitoClaim|null
+     * @var \NathanJamesUsaInc\Cognito\AwsCognitoClaim|null
      */
     protected $claim;
 
     /**
      * The AWS Cognito token.
      *
-     * @var \BluefynInternational\Cognito\AwsCognitoToken|string|null
+     * @var \NathanJamesUsaInc\Cognito\AwsCognitoToken|string|null
      */
     protected $token;
 

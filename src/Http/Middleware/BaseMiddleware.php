@@ -9,12 +9,12 @@
  * file that was distributed with this source code.
  */
 
-namespace BluefynInternational\Cognito\Http\Middleware;
+namespace NathanJamesUsaInc\Cognito\Http\Middleware;
 
-use BluefynInternational\Cognito\AwsCognito;
-use BluefynInternational\Cognito\Exceptions\NoTokenException;
 use Exception;
 use Illuminate\Http\Request;
+use NathanJamesUsaInc\Cognito\AwsCognito;
+use NathanJamesUsaInc\Cognito\Exceptions\NoTokenException;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 
 abstract class BaseMiddleware
@@ -22,14 +22,14 @@ abstract class BaseMiddleware
     /**
      * The Cognito Authenticator.
      *
-     * @var \BluefynInternational\Cognito\AwsCognito
+     * @var \NathanJamesUsaInc\Cognito\AwsCognito
      */
     protected $cognito;
 
     /**
      * Create a new BaseMiddleware instance.
      *
-     * @param \BluefynInternational\Cognito\AwsCognito $cognito
+     * @param \NathanJamesUsaInc\Cognito\AwsCognito $cognito
      *
      * @return void
      */
@@ -55,8 +55,8 @@ abstract class BaseMiddleware
      * @param Request $request
      *
      * @throws NoTokenException
-     * @throws \BluefynInternational\Cognito\Exceptions\AwsCognitoException
-     * @throws \BluefynInternational\Cognito\Exceptions\InvalidTokenException
+     * @throws \NathanJamesUsaInc\Cognito\Exceptions\AwsCognitoException
+     * @throws \NathanJamesUsaInc\Cognito\Exceptions\InvalidTokenException
      */
     public function authenticate(Request $request)
     {

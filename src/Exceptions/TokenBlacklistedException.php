@@ -1,6 +1,6 @@
 <?php
 
-namespace BluefynInternational\Cognito\Exceptions;
+namespace NathanJamesUsaInc\Cognito\Exceptions;
 
 use Exception;
 

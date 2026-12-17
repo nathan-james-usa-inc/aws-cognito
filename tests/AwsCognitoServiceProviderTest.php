@@ -1,16 +1,8 @@
 <?php
 
-namespace BluefynInternational\Cognito\Tests;
+namespace NathanJamesUsaInc\Cognito\Tests;
 
 use Aws\Result;
-use BluefynInternational\Cognito\Auth\ResetsPasswords;
-use BluefynInternational\Cognito\Auth\SendsPasswordResetEmails;
-use BluefynInternational\Cognito\Auth\VerifiesEmails;
-use BluefynInternational\Cognito\AwsCognitoClaim;
-use BluefynInternational\Cognito\AwsCognitoClient;
-use BluefynInternational\Cognito\Guards\CognitoSessionGuard;
-use BluefynInternational\Cognito\Guards\CognitoTokenGuard;
-use BluefynInternational\Cognito\Providers\AwsCognitoServiceProvider;
 use Illuminate\Contracts\Auth\Guard;
 use Illuminate\Contracts\Auth\StatefulGuard;
 use Illuminate\Contracts\Auth\UserProvider;
@@ -20,6 +12,15 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\ValidationException;
+use NathanJamesUsaInc\Cognito\Auth\ResetsPasswords;
+use NathanJamesUsaInc\Cognito\Auth\SendsPasswordResetEmails;
+use NathanJamesUsaInc\Cognito\Auth\VerifiesEmails;
+use NathanJamesUsaInc\Cognito\AwsCognito;
+use NathanJamesUsaInc\Cognito\AwsCognitoClaim;
+use NathanJamesUsaInc\Cognito\AwsCognitoClient;
+use NathanJamesUsaInc\Cognito\Guards\CognitoSessionGuard;
+use NathanJamesUsaInc\Cognito\Guards\CognitoTokenGuard;
+use NathanJamesUsaInc\Cognito\Providers\AwsCognitoServiceProvider;
 use Orchestra\Testbench\TestCase;
 
 final class AwsCognitoServiceProviderTest extends TestCase
@@ -48,6 +49,7 @@ final class AwsCognitoServiceProviderTest extends TestCase
     {
         self::assertInstanceOf(AwsCognitoServiceProvider::class, $this->app->getProvider(AwsCognitoServiceProvider::class));
         self::assertInstanceOf(AwsCognitoClient::class, $this->app->make(AwsCognitoClient::class));
+        self::assertSame($this->app->make('nathanjamesusainc.aws.cognito'), $this->app->make(AwsCognito::class));
 
         $sessionGuard = Auth::guard('web');
         $tokenGuard = Auth::guard('api');

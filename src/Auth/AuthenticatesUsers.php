@@ -9,15 +9,15 @@
  * file that was distributed with this source code.
  */
 
-namespace BluefynInternational\Cognito\Auth;
+namespace NathanJamesUsaInc\Cognito\Auth;
 
 use Auth;
 use Aws\CognitoIdentityProvider\Exception\CognitoIdentityProviderException;
-use BluefynInternational\Cognito\Exceptions\NoLocalUserException;
 use Exception;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
+use NathanJamesUsaInc\Cognito\Exceptions\NoLocalUserException;
 
 trait AuthenticatesUsers
 {

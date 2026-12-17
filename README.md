@@ -4,10 +4,10 @@ AWS Cognito package using the AWS SDK for PHP
 This package is a fork of ellaisys/aws-cognito but has undergone major changes and is targeted towards newer version of
 both PHP and Laravel.
 
-![Latest Version on Packagist](https://img.shields.io/packagist/v/bluefyn-international/aws-cognito?style=flat-square)
+![Latest Version on Packagist](https://img.shields.io/packagist/v/nathan-james-usa-inc/aws-cognito?style=flat-square)
 ![Release Date](https://img.shields.io/github/release-date/nathan-james-usa-inc/aws-cognito?style=flat-square)
-![Total Downloads](https://img.shields.io/packagist/dt/bluefyn-international/aws-cognito?style=flat-square)
-![APM](https://img.shields.io/packagist/l/bluefyn-international/aws-cognito?style=flat-square)
+![Total Downloads](https://img.shields.io/packagist/dt/nathan-james-usa-inc/aws-cognito?style=flat-square)
+![APM](https://img.shields.io/packagist/l/nathan-james-usa-inc/aws-cognito?style=flat-square)
 
 
 This package provides AWS Cognito authentication in Laravel for web and API guards.
@@ -46,15 +46,21 @@ The package requires PHP 8.x. Composer selects an AWS SDK 3.x release that suppo
 You can install the package via composer.
 
 ```bash
-composer require bluefyn-international/aws-cognito
+composer require nathan-james-usa-inc/aws-cognito
 ```
+
+### Upgrading to v1.0.0
+
+Replace the previous Composer dependency with `nathan-james-usa-inc/aws-cognito:^1.0` and update your application's lockfile. Update PHP imports and explicit Laravel provider or middleware references to use `NathanJamesUsaInc\Cognito`. If you published `config/cognito.php`, update its `AwsCognitoClient` import and rebuild any cached configuration. Use `nathanjamesusainc.aws.cognito` for direct container lookups by name.
+
+The session guard's class name changes the keys Laravel uses for web sessions and remember-me cookies. Users with an existing web login will need to sign in again.
 
 ### Publishing Configuration
 
 Publish the package configuration to `config/cognito.php` in your Laravel application.
 
 ```bash
-    php artisan vendor:publish --provider="BluefynInternational\Cognito\Providers\AwsCognitoServiceProvider"
+    php artisan vendor:publish --provider="NathanJamesUsaInc\Cognito\Providers\AwsCognitoServiceProvider"
 ```
 Last but not least you want to change the auth driver. To do so got to your config\auth.php file and change it 
 to look the following:
@@ -119,11 +125,11 @@ If you are already working on an existing project and want to integrate Cognito 
 
 Our package is providing you 5 traits you can just add to your Auth Controllers to get our package running.
 
-- BluefynInternational\Cognito\Auth\AuthenticatesUsers
-- BluefynInternational\Cognito\Auth\RegistersUsers
-- BluefynInternational\Cognito\Auth\ResetsPasswords
-- BluefynInternational\Cognito\Auth\SendsPasswordResetEmails
-- BluefynInternational\Cognito\Auth\VerifiesEmails
+- NathanJamesUsaInc\Cognito\Auth\AuthenticatesUsers
+- NathanJamesUsaInc\Cognito\Auth\RegistersUsers
+- NathanJamesUsaInc\Cognito\Auth\ResetsPasswords
+- NathanJamesUsaInc\Cognito\Auth\SendsPasswordResetEmails
+- NathanJamesUsaInc\Cognito\Auth\VerifiesEmails
 
 
 In the simplest way you just go through your Auth Controllers and change namespaces from the traits which are currently implemented from Laravel.
@@ -157,7 +163,7 @@ In case you are using this library as API driver, you can register the middlewar
 
     protected $routeMiddleware = [
         ...
-        'aws-cognito' => \BluefynInternational\Cognito\Http\Middleware\AwsCognitoAuthenticate::class
+        'aws-cognito' => \NathanJamesUsaInc\Cognito\Http\Middleware\AwsCognitoAuthenticate::class
     ]
 
 ```
@@ -189,11 +195,11 @@ We have made is very easy for anyone to use the default behaviour.
 
 1. You don't need to create an extra field to store the verification token.
 2. You don't have to bother about the Sessions or API tokens, they are managed for you. The session or token is managed via the standard mechanism of Laravel. You have the liberty to keep it where ever you want, no security loop holes.
-3. If you use the trait provided by us 'BluefynInternational\Cognito\Auth\RegistersUsers', the code will be limited to just a few lines
+3. If you use the trait provided by us 'NathanJamesUsaInc\Cognito\Auth\RegistersUsers', the code will be limited to just a few lines
 4. if you are using the Laravel scafolding, then make the password nullable in DB or drop it from schema. Passwords will be only managed by AWS Cognito.
 
 ```php
-    use BluefynInternational\Cognito\Auth\RegistersUsers;
+    use NathanJamesUsaInc\Cognito\Auth\RegistersUsers;
 
     class UserController extends BaseController
     {
@@ -237,7 +243,7 @@ Also, the 'guard' name reference is passed, so that you can reuse the function f
 
 ```php
 
-    namespace BluefynInternational\Cognito\Auth;
+    namespace NathanJamesUsaInc\Cognito\Auth;
 
     protected function attemptLogin (
         Collection $request, string $guard='web', 
@@ -261,8 +267,8 @@ In case you want to use this trait for Web login, you can write the code as show
 
     ...
 
-    use BluefynInternational\Cognito\AwsCognitoClaim;
-    use BluefynInternational\Cognito\Auth\AuthenticatesUsers as CognitoAuthenticatesUsers;
+    use NathanJamesUsaInc\Cognito\AwsCognitoClaim;
+    use NathanJamesUsaInc\Cognito\Auth\AuthenticatesUsers as CognitoAuthenticatesUsers;
 
     class AuthController extends Controller
     {
@@ -314,8 +320,8 @@ In case you want to use this trait for API based login, you can write the code a
 
     ...
 
-    use BluefynInternational\Cognito\AwsCognitoClaim;
-    use BluefynInternational\Cognito\Auth\AuthenticatesUsers as CognitoAuthenticatesUsers;
+    use NathanJamesUsaInc\Cognito\AwsCognitoClaim;
+    use NathanJamesUsaInc\Cognito\Auth\AuthenticatesUsers as CognitoAuthenticatesUsers;
 
     class AuthApiController extends Controller
     {
@@ -394,7 +400,7 @@ If you discover any security related issues, please add it to the issue tracker.
 
 ## Credits
 
-- [Nathan James](https://github.com/nathan-james-usa-inc)
+- [Nathan James USA Inc.](https://github.com/nathan-james-usa-inc)
 - [EllaiSys Team](https://github.com/ellaisys) (Original creators)
 - [Amit Dhongde](https://github.com/amitdhongde)
 

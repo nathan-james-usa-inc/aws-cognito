@@ -9,11 +9,11 @@
  * file that was distributed with this source code.
  */
 
-namespace BluefynInternational\Cognito\Auth;
+namespace NathanJamesUsaInc\Cognito\Auth;
 
-use BluefynInternational\Cognito\AwsCognitoClient;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Validator;
+use NathanJamesUsaInc\Cognito\AwsCognitoClient;
 
 trait VerifiesEmails
 {

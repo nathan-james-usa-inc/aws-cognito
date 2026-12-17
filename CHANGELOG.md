@@ -6,7 +6,7 @@
 
 - Require PHP `^8.1` and Laravel 9–13. Laravel 11–12 require PHP 8.2 or later, and Laravel 13 requires PHP 8.3 or later.
 - Require AWS SDK for PHP `^3.0` and Guzzle `^7.4 || ^8.0`.
-- To upgrade from `^0.9.7`, change the `bluefyn-international/aws-cognito` constraint to `^1.0` and update the application lockfile.
+- Publish under the new Composer name `nathan-james-usa-inc/aws-cognito` and move PHP classes to `NathanJamesUsaInc\Cognito`. Update the dependency, imports, and any string-based container lookups when upgrading from `0.x`. Existing web sessions require signing in again. See the [v1.0.0 upgrade instructions](README.md#upgrading-to-v100).
 
 ### Fixes
 

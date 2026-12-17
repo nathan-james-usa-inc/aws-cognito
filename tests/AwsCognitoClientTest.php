@@ -1,14 +1,14 @@
 <?php
 
-namespace BluefynInternational\Cognito\Tests;
+namespace NathanJamesUsaInc\Cognito\Tests;
 
 use Aws\CognitoIdentityProvider\CognitoIdentityProviderClient;
 use Aws\CognitoIdentityProvider\Exception\CognitoIdentityProviderException;
 use Aws\Command;
 use Aws\MockHandler;
 use Aws\Result;
-use BluefynInternational\Cognito\AwsCognitoClient;
 use Illuminate\Support\Facades\Password;
+use NathanJamesUsaInc\Cognito\AwsCognitoClient;
 use PHPUnit\Framework\TestCase;
 
 final class AwsCognitoClientTest extends TestCase

@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace BluefynInternational\Cognito;
+namespace NathanJamesUsaInc\Cognito;
 
 use Aws\CognitoIdentityProvider\CognitoIdentityProviderClient;
 use Aws\CognitoIdentityProvider\Exception\CognitoIdentityProviderException;

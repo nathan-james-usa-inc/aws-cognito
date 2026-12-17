@@ -9,12 +9,12 @@
  * file that was distributed with this source code.
  */
 
-namespace BluefynInternational\Cognito\Auth;
+namespace NathanJamesUsaInc\Cognito\Auth;
 
-use BluefynInternational\Cognito\AwsCognitoClient;
-use BluefynInternational\Cognito\Exceptions\InvalidUserFieldException;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
+use NathanJamesUsaInc\Cognito\AwsCognitoClient;
+use NathanJamesUsaInc\Cognito\Exceptions\InvalidUserFieldException;
 
 trait RegistersUsers
 {

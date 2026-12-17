@@ -1,5 +1,5 @@
 {
-    "name": "bluefyn-international/aws-cognito",
+    "name": "nathan-james-usa-inc/aws-cognito",
     "description": "AWS Cognito package that allows Auth and other related features using the AWS SDK for PHP",
     "keywords": ["php", "laravel", "aws", "cognito", "auth", "authentication", "oauth", "user pool"],
     "type": "library",
@@ -7,7 +7,7 @@
     "homepage": "https://github.com/nathan-james-usa-inc/aws-cognito",
     "authors": [
         {
-            "name": "Bluefyn International",
+            "name": "Nathan James USA Inc.",
             "role": "owner"
         }
     ],
@@ -26,13 +26,13 @@
     },
     "autoload": {
         "psr-4": {
-          "BluefynInternational\\Cognito\\": "src/"
+          "NathanJamesUsaInc\\Cognito\\": "src/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "BluefynInternational\\Cognito\\Providers\\AwsCognitoServiceProvider"
+                "NathanJamesUsaInc\\Cognito\\Providers\\AwsCognitoServiceProvider"
             ],
             "aliases": {
             }

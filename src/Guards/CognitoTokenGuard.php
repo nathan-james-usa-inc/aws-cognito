@@ -9,24 +9,22 @@
  * file that was distributed with this source code.
  */
 
-namespace BluefynInternational\Cognito\Guards;
+namespace NathanJamesUsaInc\Cognito\Guards;
 
 use Aws\CognitoIdentityProvider\Exception\CognitoIdentityProviderException;
 use Aws\Result as AwsResult;
-use BluefynInternational\Cognito\AwsCognito;
-use BluefynInternational\Cognito\AwsCognitoClaim;
-use BluefynInternational\Cognito\AwsCognitoClient;
-use BluefynInternational\Cognito\Exceptions\AwsCognitoException;
-
-use BluefynInternational\Cognito\Exceptions\InvalidUserModelException;
-use BluefynInternational\Cognito\Exceptions\NoLocalUserException;
 use Exception;
-
 use Illuminate\Auth\TokenGuard;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Contracts\Auth\UserProvider;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use NathanJamesUsaInc\Cognito\AwsCognito;
+use NathanJamesUsaInc\Cognito\AwsCognitoClaim;
+use NathanJamesUsaInc\Cognito\AwsCognitoClient;
+use NathanJamesUsaInc\Cognito\Exceptions\AwsCognitoException;
+use NathanJamesUsaInc\Cognito\Exceptions\InvalidUserModelException;
+use NathanJamesUsaInc\Cognito\Exceptions\NoLocalUserException;
 
 class CognitoTokenGuard extends TokenGuard
 {
@@ -52,7 +50,7 @@ class CognitoTokenGuard extends TokenGuard
     /**
      * The AwsCognito instance.
      *
-     * @var \BluefynInternational\Cognito\AwsCognito
+     * @var \NathanJamesUsaInc\Cognito\AwsCognito
      */
     protected $cognito;
 
@@ -60,7 +58,7 @@ class CognitoTokenGuard extends TokenGuard
     /**
      * The AwsCognito Claim token.
      *
-     * @var \BluefynInternational\Cognito\AwsCognitoClaim|null
+     * @var \NathanJamesUsaInc\Cognito\AwsCognitoClaim|null
      */
     protected $claim;
 
@@ -266,7 +264,7 @@ class CognitoTokenGuard extends TokenGuard
      *
      * @param bool $forceForever
      *
-     * @return \BluefynInternational\Cognito\AwsCognito
+     * @return \NathanJamesUsaInc\Cognito\AwsCognito
      */
     public function invalidate($forceForever = false)
     {

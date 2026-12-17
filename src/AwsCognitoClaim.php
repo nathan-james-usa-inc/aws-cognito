@@ -9,12 +9,12 @@
  * file that was distributed with this source code.
  */
 
-namespace BluefynInternational\Cognito;
+namespace NathanJamesUsaInc\Cognito;
 
 use Aws\Result as AwsResult;
-use BluefynInternational\Cognito\Validators\AwsCognitoTokenValidator;
 use Exception;
 use Illuminate\Contracts\Auth\Authenticatable;
+use NathanJamesUsaInc\Cognito\Validators\AwsCognitoTokenValidator;
 
 class AwsCognitoClaim
 {

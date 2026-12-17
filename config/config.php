@@ -1,6 +1,6 @@
 <?php
 
-use BluefynInternational\Cognito\AwsCognitoClient;
+use NathanJamesUsaInc\Cognito\AwsCognitoClient;
 
 return [
     /*

@@ -9,13 +9,10 @@
  * file that was distributed with this source code.
  */
 
-namespace BluefynInternational\Cognito\Guards;
+namespace NathanJamesUsaInc\Cognito\Guards;
 
 use Aws\CognitoIdentityProvider\Exception\CognitoIdentityProviderException;
 use Aws\Result as AwsResult;
-use BluefynInternational\Cognito\AwsCognitoClient;
-use BluefynInternational\Cognito\Exceptions\AwsCognitoException;
-use BluefynInternational\Cognito\Exceptions\NoLocalUserException;
 use Exception;
 use Illuminate\Auth\SessionGuard;
 use Illuminate\Contracts\Auth\Authenticatable;
@@ -23,6 +20,9 @@ use Illuminate\Contracts\Auth\StatefulGuard;
 use Illuminate\Contracts\Auth\UserProvider;
 use Illuminate\Contracts\Session\Session;
 use Illuminate\Support\Facades\Log;
+use NathanJamesUsaInc\Cognito\AwsCognitoClient;
+use NathanJamesUsaInc\Cognito\Exceptions\AwsCognitoException;
+use NathanJamesUsaInc\Cognito\Exceptions\NoLocalUserException;
 use Symfony\Component\HttpFoundation\Request;
 
 class CognitoSessionGuard extends SessionGuard implements StatefulGuard

@@ -9,20 +9,20 @@
  * file that was distributed with this source code.
  */
 
-namespace BluefynInternational\Cognito\Providers;
+namespace NathanJamesUsaInc\Cognito\Providers;
 
 use Aws\CognitoIdentityProvider\CognitoIdentityProviderClient;
-use BluefynInternational\Cognito\AwsCognito;
-use BluefynInternational\Cognito\AwsCognitoClient;
-use BluefynInternational\Cognito\AwsCognitoManager;
-use BluefynInternational\Cognito\Guards\CognitoSessionGuard;
-use BluefynInternational\Cognito\Guards\CognitoTokenGuard;
-use BluefynInternational\Cognito\Http\Parser\AuthHeaders;
-use BluefynInternational\Cognito\Http\Parser\Parser;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
+use NathanJamesUsaInc\Cognito\AwsCognito;
+use NathanJamesUsaInc\Cognito\AwsCognitoClient;
+use NathanJamesUsaInc\Cognito\AwsCognitoManager;
+use NathanJamesUsaInc\Cognito\Guards\CognitoSessionGuard;
+use NathanJamesUsaInc\Cognito\Guards\CognitoTokenGuard;
+use NathanJamesUsaInc\Cognito\Http\Parser\AuthHeaders;
+use NathanJamesUsaInc\Cognito\Http\Parser\Parser;
 
 /**
  * Class AwsCognitoServiceProvider.
@@ -75,7 +75,7 @@ class AwsCognitoServiceProvider extends ServiceProvider
      */
     protected function registerAliases()
     {
-        $this->app->alias('bluefyninternational.aws.cognito', AwsCognito::class);
+        $this->app->alias('nathanjamesusainc.aws.cognito', AwsCognito::class);
     }
 
 
@@ -87,7 +87,7 @@ class AwsCognitoServiceProvider extends ServiceProvider
     protected function registerCognitoFacades()
     {
         //Request Parser
-        $this->app->singleton('bluefyninternational.aws.cognito.parser', function (Application $app) {
+        $this->app->singleton('nathanjamesusainc.aws.cognito.parser', function (Application $app) {
             $parser = new Parser(
                 $app['request'],
                 [
@@ -105,23 +105,23 @@ class AwsCognitoServiceProvider extends ServiceProvider
         });
 
         //Storage Provider
-        $this->app->singleton('bluefyninternational.aws.cognito.provider.storage', function (Application $app) {
+        $this->app->singleton('nathanjamesusainc.aws.cognito.provider.storage', function (Application $app) {
             return new StorageProvider(
                 config('cognito.storage_provider'),
             );
         });
 
         //Aws Cognito Manager
-        $this->app->singleton('bluefyninternational.aws.cognito.manager', function (Application $app) {
+        $this->app->singleton('nathanjamesusainc.aws.cognito.manager', function (Application $app) {
             return new AwsCognitoManager(
-                $app['bluefyninternational.aws.cognito.provider.storage'],
+                $app['nathanjamesusainc.aws.cognito.provider.storage'],
             );
         });
 
-        $this->app->singleton('bluefyninternational.aws.cognito', function (Application $app, array $config) {
+        $this->app->singleton('nathanjamesusainc.aws.cognito', function (Application $app, array $config) {
             return new AwsCognito(
-                $app['bluefyninternational.aws.cognito.manager'],
-                $app['bluefyninternational.aws.cognito.parser'],
+                $app['nathanjamesusainc.aws.cognito.manager'],
+                $app['nathanjamesusainc.aws.cognito.parser'],
             );
         });
     }
@@ -191,7 +191,7 @@ class AwsCognitoServiceProvider extends ServiceProvider
     {
         Auth::extend('cognito-token', static function (Application $app, $name, array $config) {
             $guard = new CognitoTokenGuard(
-                $app['bluefyninternational.aws.cognito'],
+                $app['nathanjamesusainc.aws.cognito'],
                 $app->make(AwsCognitoClient::class),
                 $app['request'],
                 $app['auth']->createUserProvider($config['provider']),
