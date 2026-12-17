@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace BluefynInternational\Cognito\Providers;
+namespace NathanJamesUsaInc\Cognito\Providers;
 
 use Illuminate\Support\Facades\Cache;
 use Psr\SimpleCache\CacheInterface as PsrCacheInterface;
@@ -28,7 +28,7 @@ class StorageProvider
      *
      * @var string
      */
-    protected $tag = 'bluefyninternational.aws.cognito';
+    protected $tag = 'nathanjamesusainc.aws.cognito';
 
     /**
      * @var bool

@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace BluefynInternational\Cognito\Http\Parser;
+namespace NathanJamesUsaInc\Cognito\Http\Parser;
 
 use Illuminate\Http\Request;
 

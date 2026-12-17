@@ -9,13 +9,13 @@
  * file that was distributed with this source code.
  */
 
-namespace BluefynInternational\Cognito\Http\Middleware;
+namespace NathanJamesUsaInc\Cognito\Http\Middleware;
 
-use BluefynInternational\Cognito\Exceptions\InvalidTokenException;
-use BluefynInternational\Cognito\Exceptions\NoTokenException;
 use Closure;
 use Exception;
 use Illuminate\Http\Request;
+use NathanJamesUsaInc\Cognito\Exceptions\InvalidTokenException;
+use NathanJamesUsaInc\Cognito\Exceptions\NoTokenException;
 
 class AwsCognitoAuthenticate extends BaseMiddleware
 {

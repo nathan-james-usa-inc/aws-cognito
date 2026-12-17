@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace BluefynInternational\Cognito;
+namespace NathanJamesUsaInc\Cognito;
 
 use Aws\CognitoIdentityProvider\CognitoIdentityProviderClient;
 use Aws\CognitoIdentityProvider\Exception\CognitoIdentityProviderException;
@@ -168,8 +168,8 @@ class AwsCognitoClient
     /**
      * Registers a user in the given user pool.
      *
-     * @param $username
-     * @param $password
+     * @param       $username
+     * @param       $password
      * @param array $attributes
      *
      * @return bool
@@ -281,7 +281,7 @@ class AwsCognitoClient
      */
     public function inviteUser(
         string $username,
-        string $password = null,
+        ?string $password = null,
         array $attributes = [],
         ?array $clientMetadata = null,
         ?string $actionMethod = null
@@ -482,7 +482,7 @@ class AwsCognitoClient
      * @param string $username
      * @param string $confirmationCode
      *
-     * @return string
+     * @return string 'success' or a validation status key
      */
     public function confirmUserSignUp(string $username, string $confirmationCode) : string
     {
@@ -512,12 +512,14 @@ class AwsCognitoClient
 
             throw $e;
         }
+
+        return 'success';
     }
 
     /**
      * @param string $username
      *
-     * @return string
+     * @return string 'success' or a validation status key
      */
     public function resendToken(string $username) : string
     {
@@ -542,6 +544,8 @@ class AwsCognitoClient
 
             throw $e;
         }
+
+        return 'success';
     }
 
 

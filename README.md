@@ -4,13 +4,13 @@ AWS Cognito package using the AWS SDK for PHP
 This package is a fork of ellaisys/aws-cognito but has undergone major changes and is targeted towards newer version of
 both PHP and Laravel.
 
-![Latest Version on Packagist](https://img.shields.io/packagist/v/bluefyn-international/aws-cognito?style=flat-square)
-![Release Date](https://img.shields.io/github/release-date/bluefyn-international/aws-cognito?style=flat-square)
-![Total Downloads](https://img.shields.io/packagist/dt/bluefyn-international/aws-cognito?style=flat-square)
-![APM](https://img.shields.io/packagist/l/bluefyn-international/aws-cognito?style=flat-square)
+![Latest Version on Packagist](https://img.shields.io/packagist/v/nathan-james-usa-inc/aws-cognito?style=flat-square)
+![Release Date](https://img.shields.io/github/release-date/nathan-james-usa-inc/aws-cognito?style=flat-square)
+![Total Downloads](https://img.shields.io/packagist/dt/nathan-james-usa-inc/aws-cognito?style=flat-square)
+![APM](https://img.shields.io/packagist/l/nathan-james-usa-inc/aws-cognito?style=flat-square)
 
 
-This package provides a simple way to use AWS Cognito authentication in Laravel 8.x for Web and API Auth Drivers.
+This package provides AWS Cognito authentication in Laravel for web and API guards.
 The idea of this package, and some of the code, is based on the package from Pod-Point which you can find here: [Pod-Point/laravel-cognito-auth](https://github.com/Pod-Point/laravel-cognito-auth), [black-bits/laravel-cognito-auth](https://github.com/black-bits/laravel-cognito-auth) and [tymondesigns/jwt-auth](https://github.com/tymondesigns/jwt-auth).
 
 We decided to use it and contribute it to the community as a package, that encourages standardised use and a RAD tool 
@@ -30,42 +30,37 @@ The following features are in the package:
 - Confirm Sign Up
 - Easy API Token handling (uses the cache driver)
 
-### Disclaimer
-_While this package is used in production it is not a GA (1.x) level release. Updates/changes will be coming which may 
-cause issues. Additionally, not all features/options are fully implemented. You are invited to open Issues and PRs about
-the defects or new feature enhancements. However, this being a free support, we would not be able to commit to support
-SLAs or timelines._
-
-
-
 ## Installation
 
-### Compatability
+### Compatibility
 
-|PHP Version|Support|
-|-|-|
-|7.4|Yes|
-|8.0|Untested|
-|8.1|Untested|
+| Laravel | Minimum PHP |
+| --- | --- |
+| 9.x and 10.x | 8.1 |
+| 11.x and 12.x | 8.2 |
+| 13.x | 8.3 |
 
-|Laravel Version|Support|
-|-|-|
-|7.x|Untested|
-|8.x|Yes|
+The package requires PHP 8.x. Composer selects an AWS SDK 3.x release that supports your PHP version.
 
 ### Composer
 You can install the package via composer.
 
 ```bash
-composer require bluefyn-international/aws-cognito
+composer require nathan-james-usa-inc/aws-cognito
 ```
 
-### Publishing Assets
+### Upgrading to v1.0.0
 
-You can publish the config and the view.
+Replace the previous Composer dependency with `nathan-james-usa-inc/aws-cognito:^1.0` and update your application's lockfile. Update PHP imports and explicit Laravel provider or middleware references to use `NathanJamesUsaInc\Cognito`. If you published `config/cognito.php`, update its `AwsCognitoClient` import and rebuild any cached configuration. Use `nathanjamesusainc.aws.cognito` for direct container lookups by name.
+
+The session guard's class name changes the keys Laravel uses for web sessions and remember-me cookies. Users with an existing web login will need to sign in again.
+
+### Publishing Configuration
+
+Publish the package configuration to `config/cognito.php` in your Laravel application.
 
 ```bash
-    php artisan vendor:publish --provider="BluefynInternational\Cognito\Providers\AwsCognitoServiceProvider"
+    php artisan vendor:publish --provider="NathanJamesUsaInc\Cognito\Providers\AwsCognitoServiceProvider"
 ```
 Last but not least you want to change the auth driver. To do so got to your config\auth.php file and change it 
 to look the following:
@@ -120,7 +115,7 @@ Add the following fields to your `.env` file and set the values according to you
     AWS_COGNITO_VERSION="latest" //optional - default value is 'latest'
 
 ```
-For more details on how to find AWS_COGNITO_CLIENT_ID, AWS_COGNITO_CLIENT_SECRET and AWS_COGNITO_USER_POOL_ID for your application, please refer [COGNITOCONFIG File](COGNITOCONFIG.md)
+For help finding your user pool ID, app client ID, and client secret, see the AWS guides for [user pools](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-updating.html) and [app clients](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html).
 
 ### Importing existing users into the Cognito Pool
 
@@ -130,11 +125,11 @@ If you are already working on an existing project and want to integrate Cognito 
 
 Our package is providing you 5 traits you can just add to your Auth Controllers to get our package running.
 
-- BluefynInternational\Cognito\Auth\AuthenticatesUsers
-- BluefynInternational\Cognito\Auth\RegistersUsers
-- BluefynInternational\Cognito\Auth\ResetsPasswords
-- BluefynInternational\Cognito\Auth\SendsPasswordResetEmails
-- BluefynInternational\Cognito\Auth\VerifiesEmails
+- NathanJamesUsaInc\Cognito\Auth\AuthenticatesUsers
+- NathanJamesUsaInc\Cognito\Auth\RegistersUsers
+- NathanJamesUsaInc\Cognito\Auth\ResetsPasswords
+- NathanJamesUsaInc\Cognito\Auth\SendsPasswordResetEmails
+- NathanJamesUsaInc\Cognito\Auth\VerifiesEmails
 
 
 In the simplest way you just go through your Auth Controllers and change namespaces from the traits which are currently implemented from Laravel.
@@ -145,7 +140,7 @@ At the current state you need to have those 4 form fields defined in here. Those
 ## Single Sign-On
 
 With our package and AWS Cognito we provide you a simple way to use Single Sign-Ons. 
-For configuration options take a look at the config [cognito.php](/config/cognito.php).
+For configuration options, see the [package configuration](config/config.php).
 
 
 When you want SSO enabled and a user tries to login into your application, the package checks if the user exists in your AWS Cognito pool. If the user exists, he will be created automatically in your database provided the `add_missing_local_user_sso` is to `true`, and is logged in simultaneously.
@@ -158,9 +153,7 @@ Now that you have registered your users with their attributes in the AWS Cognito
 
 *IMPORTANT: if your users table has a password field you are not going to need this anymore. What you want to do is set this field to be nullable, so that users can be created without passwords. From now on, Passwords are stored in Cognito.
 
-Any additional registration data you have, for example `firstname`, `lastname` needs to be added in 
-[cognito.php](/config/cognito.php) cognito_user_fields config to be pushed to Cognito. Otherwise they are only stored locally 
-and are not available if you want to use Single Sign On's.*
+Add any extra registration fields you want to store in Cognito, such as `firstname` and `lastname`, to `cognito_user_fields` in your application's `config/cognito.php`. Other fields stay in your application's database and are unavailable through Cognito single sign-on.*
 
 
 ## Middleware configuration for API Routes
@@ -170,7 +163,7 @@ In case you are using this library as API driver, you can register the middlewar
 
     protected $routeMiddleware = [
         ...
-        'aws-cognito' => \BluefynInternational\Cognito\Http\Middleware\AwsCognitoAuthenticate::class
+        'aws-cognito' => \NathanJamesUsaInc\Cognito\Http\Middleware\AwsCognitoAuthenticate::class
     ]
 
 ```
@@ -202,11 +195,11 @@ We have made is very easy for anyone to use the default behaviour.
 
 1. You don't need to create an extra field to store the verification token.
 2. You don't have to bother about the Sessions or API tokens, they are managed for you. The session or token is managed via the standard mechanism of Laravel. You have the liberty to keep it where ever you want, no security loop holes.
-3. If you use the trait provided by us 'BluefynInternational\Cognito\Auth\RegistersUsers', the code will be limited to just a few lines
+3. If you use the trait provided by us 'NathanJamesUsaInc\Cognito\Auth\RegistersUsers', the code will be limited to just a few lines
 4. if you are using the Laravel scafolding, then make the password nullable in DB or drop it from schema. Passwords will be only managed by AWS Cognito.
 
 ```php
-    use BluefynInternational\Cognito\Auth\RegistersUsers;
+    use NathanJamesUsaInc\Cognito\Auth\RegistersUsers;
 
     class UserController extends BaseController
     {
@@ -250,7 +243,7 @@ Also, the 'guard' name reference is passed, so that you can reuse the function f
 
 ```php
 
-    namespace BluefynInternational\Cognito\Auth;
+    namespace NathanJamesUsaInc\Cognito\Auth;
 
     protected function attemptLogin (
         Collection $request, string $guard='web', 
@@ -274,8 +267,8 @@ In case you want to use this trait for Web login, you can write the code as show
 
     ...
 
-    use BluefynInternational\Cognito\AwsCognitoClaim;
-    use BluefynInternational\Cognito\Auth\AuthenticatesUsers as CognitoAuthenticatesUsers;
+    use NathanJamesUsaInc\Cognito\AwsCognitoClaim;
+    use NathanJamesUsaInc\Cognito\Auth\AuthenticatesUsers as CognitoAuthenticatesUsers;
 
     class AuthController extends Controller
     {
@@ -327,8 +320,8 @@ In case you want to use this trait for API based login, you can write the code a
 
     ...
 
-    use BluefynInternational\Cognito\AwsCognitoClaim;
-    use BluefynInternational\Cognito\Auth\AuthenticatesUsers as CognitoAuthenticatesUsers;
+    use NathanJamesUsaInc\Cognito\AwsCognitoClaim;
+    use NathanJamesUsaInc\Cognito\Auth\AuthenticatesUsers as CognitoAuthenticatesUsers;
 
     class AuthApiController extends Controller
     {
@@ -407,7 +400,7 @@ If you discover any security related issues, please add it to the issue tracker.
 
 ## Credits
 
-- [Bluefyn-Internationl](https://github.com/bluefyn-international)
+- [Nathan James USA Inc.](https://github.com/nathan-james-usa-inc)
 - [EllaiSys Team](https://github.com/ellaisys) (Original creators)
 - [Amit Dhongde](https://github.com/amitdhongde)
 

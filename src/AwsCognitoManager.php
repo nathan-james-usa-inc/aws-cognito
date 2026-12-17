@@ -9,16 +9,16 @@
  * file that was distributed with this source code.
  */
 
-namespace BluefynInternational\Cognito;
+namespace NathanJamesUsaInc\Cognito;
 
-use BluefynInternational\Cognito\Providers\StorageProvider;
+use NathanJamesUsaInc\Cognito\Providers\StorageProvider;
 
 class AwsCognitoManager
 {
     /**
      * The provider.
      *
-     * @var \BluefynInternational\Cognito\Providers\StorageProvider
+     * @var \NathanJamesUsaInc\Cognito\Providers\StorageProvider
      */
     protected $provider;
 
@@ -39,7 +39,7 @@ class AwsCognitoManager
     /**
      * The AwsCognito Claim token.
      *
-     * @var \BluefynInternational\Cognito\AwsCognitoClaim|null
+     * @var \NathanJamesUsaInc\Cognito\AwsCognitoClaim|null
      */
     protected $claim;
 
@@ -56,7 +56,7 @@ class AwsCognitoManager
     }
 
     /**
-     * @param \BluefynInternational\Cognito\AwsCognitoClaim $claim
+     * @param \NathanJamesUsaInc\Cognito\AwsCognitoClaim $claim
      *
      * @return $this
      */
@@ -70,7 +70,7 @@ class AwsCognitoManager
 
 
     /**
-     * @return \BluefynInternational\Cognito\AwsCognitoClaim|null
+     * @return \NathanJamesUsaInc\Cognito\AwsCognitoClaim|null
      */
     public function decode()
     {

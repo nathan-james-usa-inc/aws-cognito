@@ -1,82 +1,73 @@
-name: 'CI/CD'
+name: CI
 on:
   push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  cancel-previous-builds:
-    timeout-minutes: 3
-    runs-on: ubuntu-20.04
-    if: github.ref != 'refs/heads/master'
-    steps:
-      - name: Check Previous
-        uses: rokroskar/workflow-run-cleanup-action@master
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-
   php-cs-fixer:
+    runs-on: ubuntu-latest
     timeout-minutes: 5
-    runs-on: ubuntu-20.04
     steps:
-      - name: Checkout repo
-        if: github.ref != 'refs/heads/master'
-        uses: actions/checkout@v2
+      - uses: actions/checkout@v7
         with:
-          token: ${{ github.token }}
-      - name: Cache .php_cs.cache
-        if: github.ref != 'refs/heads/master'
-        uses: actions/cache@v2
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
         with:
-          path: ./.php_cs.cache
-          key: php-cs-cache
-      - name: Run php-cs-fixer
-        if: github.ref != 'refs/heads/master'
-        uses: docker://oskarstark/php-cs-fixer-ga
-      - name: Apply fixes
-        if: github.ref != 'refs/heads/master'
-        uses: stefanzweifel/git-auto-commit-action@v4.0.0
-        with:
-          commit_message: Apply php-cs-fixer changes
-          branch: ${{ github.head_ref }}
-          token: ${{ github.token }}
+          php-version: '8.1'
+          tools: php-cs-fixer:3
+          coverage: none
+      - name: Check code style
+        run: php-cs-fixer fix --dry-run --diff --using-cache=no --sequential
 
   phpunit-laravel:
-    timeout-minutes: 5
-    runs-on: ubuntu-20.04
-    needs:
-      - php-cs-fixer
+    name: Laravel ${{ matrix.laravel }} / PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - laravel: 9
+            php: '8.1'
+            guzzle: '^7.4'
+          - laravel: 10
+            php: '8.1'
+            guzzle: '^8.0'
+          - laravel: 11
+            php: '8.2'
+            guzzle: '^7.4'
+          - laravel: 12
+            php: '8.2'
+            guzzle: '^7.4'
+          - laravel: 13
+            php: '8.3'
+            guzzle: '^8.0'
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v2
-
-      - name: Installing PHP
-        uses: shivammathur/setup-php@v2
+      - uses: actions/checkout@v7
         with:
-          php-version: 7.4
-          coverage: pcov
-          extensions: pdo_mysql, mysql
-
-      - name: Get Composer Cache Directory
-        id: composer-cache
-        run: |
-          echo "::set-output name=dir::$(composer config cache-files-dir)"
-
-      - name: Cache dependencies
-        uses: actions/cache@v2
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
         with:
-          path: ${{ steps.composer-cache.outputs.dir }}
-          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-composer-
-
-      - name: Composer Install
-        run: composer install --prefer-dist --optimize-autoloader --no-progress --dev --no-suggest --ansi --no-interaction --ignore-platform-reqs --classmap-authoritative
-
-      - name: Unit Tests & Generate Coverage Report
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+          coverage: none
+          extensions: dom, mbstring, simplexml, xml, xmlwriter
+      - name: Allow legacy dependencies in compatibility tests
+        if: matrix.laravel < 12
+        run: >-
+          composer config --json policy.advisories.ignore
+          '{"laravel/framework":{"constraint":"<12.0","on-audit":false},"nesbot/carbon":{"constraint":"^2.0","on-audit":false}}'
+      - name: Install dependencies
+        run: >-
+          composer update --no-interaction --prefer-dist --no-progress
+          --with 'laravel/framework:^${{ matrix.laravel }}.0'
+          --with 'guzzlehttp/guzzle:${{ matrix.guzzle }}'
+      - name: Run tests
         run: composer test
-
-      - name: Archive Laravel log for debugging failures
-        uses: actions/upload-artifact@master
-        if: failure()
-        with:
-          name: laravel-log
-          path: storage/logs/laravel*.log

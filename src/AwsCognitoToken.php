@@ -9,9 +9,9 @@
  * file that was distributed with this source code.
  */
 
-namespace BluefynInternational\Cognito;
+namespace NathanJamesUsaInc\Cognito;
 
-use BluefynInternational\Cognito\Validators\AwsCognitoTokenValidator;
+use NathanJamesUsaInc\Cognito\Validators\AwsCognitoTokenValidator;
 
 class AwsCognitoToken
 {

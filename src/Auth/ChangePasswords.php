@@ -9,13 +9,13 @@
  * file that was distributed with this source code.
  */
 
-namespace BluefynInternational\Cognito\Auth;
+namespace NathanJamesUsaInc\Cognito\Auth;
 
-use BluefynInternational\Cognito\AwsCognitoClient;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
+use NathanJamesUsaInc\Cognito\AwsCognitoClient;
 
 trait ChangePasswords
 {
@@ -77,11 +77,11 @@ trait ChangePasswords
     /**
      * If a user is being forced to set a new password for the first time follow that flow instead.
      *
-     * @param \BluefynInternational\Cognito\AwsCognitoClient $client
-     * @param \Illuminate\Support\Collection                 $request
-     * @param string                                         $paramUsername
-     * @param string                                         $passwordOld
-     * @param string                                         $passwordNew
+     * @param \NathanJamesUsaInc\Cognito\AwsCognitoClient $client
+     * @param \Illuminate\Support\Collection              $request
+     * @param string                                      $paramUsername
+     * @param string                                      $passwordOld
+     * @param string                                      $passwordNew
      *
      * @return string
      */
@@ -98,11 +98,11 @@ trait ChangePasswords
     /**
      * If a user is being forced to set a new password for the first time follow that flow instead.
      *
-     * @param \BluefynInternational\Cognito\AwsCognitoClient $client
-     * @param \Illuminate\Support\Collection                 $request
-     * @param string                                         $paramUsername
-     * @param string                                         $passwordOld
-     * @param string                                         $passwordNew
+     * @param \NathanJamesUsaInc\Cognito\AwsCognitoClient $client
+     * @param \Illuminate\Support\Collection              $request
+     * @param string                                      $paramUsername
+     * @param string                                      $passwordOld
+     * @param string                                      $passwordNew
      *
      * @return string
      */

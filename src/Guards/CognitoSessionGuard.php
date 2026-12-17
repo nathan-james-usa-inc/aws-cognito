@@ -9,13 +9,10 @@
  * file that was distributed with this source code.
  */
 
-namespace BluefynInternational\Cognito\Guards;
+namespace NathanJamesUsaInc\Cognito\Guards;
 
 use Aws\CognitoIdentityProvider\Exception\CognitoIdentityProviderException;
 use Aws\Result as AwsResult;
-use BluefynInternational\Cognito\AwsCognitoClient;
-use BluefynInternational\Cognito\Exceptions\AwsCognitoException;
-use BluefynInternational\Cognito\Exceptions\NoLocalUserException;
 use Exception;
 use Illuminate\Auth\SessionGuard;
 use Illuminate\Contracts\Auth\Authenticatable;
@@ -23,6 +20,9 @@ use Illuminate\Contracts\Auth\StatefulGuard;
 use Illuminate\Contracts\Auth\UserProvider;
 use Illuminate\Contracts\Session\Session;
 use Illuminate\Support\Facades\Log;
+use NathanJamesUsaInc\Cognito\AwsCognitoClient;
+use NathanJamesUsaInc\Cognito\Exceptions\AwsCognitoException;
+use NathanJamesUsaInc\Cognito\Exceptions\NoLocalUserException;
 use Symfony\Component\HttpFoundation\Request;
 
 class CognitoSessionGuard extends SessionGuard implements StatefulGuard
@@ -194,18 +194,28 @@ class CognitoSessionGuard extends SessionGuard implements StatefulGuard
         ?string $deviceKey = null,
         ?array $clientMetadata = null
     ) : ?string {
-        $refreshToken = $refreshToken ?? session(config('AWS_COGNITO_SESSION_REFRESH_TOKEN_KEY'));
+        $refreshToken = $refreshToken ?? $this->getSession()->get(config('cognito.session_refresh_token_key'));
+
+        if ($refreshToken === null) {
+            return null;
+        }
 
         try {
             $result = $this->client->adminInitiateAuthByToken($refreshToken, $secretHash, $deviceKey, $clientMetadata);
-            $result['AuthenticationResult']['RefreshToken'] = $refreshToken;
         } catch (Exception $e) {
             return null;
         }
 
+        if (! isset($result['AuthenticationResult']['AccessToken'])) {
+            return null;
+        }
+
+        $tokens = $result['AuthenticationResult'];
+        $tokens['RefreshToken'] = $refreshToken;
+        $result['AuthenticationResult'] = $tokens;
         $this->parseAuthenticationResult($result);
 
-        return $result['AuthenticationResult']['RefreshToken'] ?? null;
+        return $refreshToken;
     }
 
     /**
@@ -215,9 +225,9 @@ class CognitoSessionGuard extends SessionGuard implements StatefulGuard
      */
     public function getUserByToken(?string $accessToken = null)
     {
-        $accessToken = $accessToken ?? session()->get(config('cognito.session_access_token_key'));
+        $accessToken = $accessToken ?? $this->getSession()->get(config('cognito.session_access_token_key'));
 
-        return $this->client->getUserByToken($accessToken);
+        return $accessToken === null ? null : $this->client->getUserByToken($accessToken);
     }
 
     /**

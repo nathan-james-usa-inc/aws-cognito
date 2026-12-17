@@ -9,9 +9,9 @@
  * file that was distributed with this source code.
  */
 
-namespace BluefynInternational\Cognito\Validators;
+namespace NathanJamesUsaInc\Cognito\Validators;
 
-use BluefynInternational\Cognito\Exceptions\InvalidTokenException;
+use NathanJamesUsaInc\Cognito\Exceptions\InvalidTokenException;
 
 class AwsCognitoTokenValidator
 {
