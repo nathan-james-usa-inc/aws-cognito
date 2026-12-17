@@ -30,14 +30,6 @@ The following features are in the package:
 - Confirm Sign Up
 - Easy API Token handling (uses the cache driver)
 
-### Disclaimer
-_While this package is used in production it is not a GA (1.x) level release. Updates/changes will be coming which may 
-cause issues. Additionally, not all features/options are fully implemented. You are invited to open Issues and PRs about
-the defects or new feature enhancements. However, this being a free support, we would not be able to commit to support
-SLAs or timelines._
-
-
-
 ## Installation
 
 ### Compatibility
@@ -57,9 +49,9 @@ You can install the package via composer.
 composer require bluefyn-international/aws-cognito
 ```
 
-### Publishing Assets
+### Publishing Configuration
 
-You can publish the config and the view.
+Publish the package configuration to `config/cognito.php` in your Laravel application.
 
 ```bash
     php artisan vendor:publish --provider="BluefynInternational\Cognito\Providers\AwsCognitoServiceProvider"
@@ -117,7 +109,7 @@ Add the following fields to your `.env` file and set the values according to you
     AWS_COGNITO_VERSION="latest" //optional - default value is 'latest'
 
 ```
-For more details on how to find AWS_COGNITO_CLIENT_ID, AWS_COGNITO_CLIENT_SECRET and AWS_COGNITO_USER_POOL_ID for your application, please refer [COGNITOCONFIG File](COGNITOCONFIG.md)
+For help finding your user pool ID, app client ID, and client secret, see the AWS guides for [user pools](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-updating.html) and [app clients](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html).
 
 ### Importing existing users into the Cognito Pool
 
@@ -142,7 +134,7 @@ At the current state you need to have those 4 form fields defined in here. Those
 ## Single Sign-On
 
 With our package and AWS Cognito we provide you a simple way to use Single Sign-Ons. 
-For configuration options take a look at the config [cognito.php](/config/cognito.php).
+For configuration options, see the [package configuration](config/config.php).
 
 
 When you want SSO enabled and a user tries to login into your application, the package checks if the user exists in your AWS Cognito pool. If the user exists, he will be created automatically in your database provided the `add_missing_local_user_sso` is to `true`, and is logged in simultaneously.
@@ -155,9 +147,7 @@ Now that you have registered your users with their attributes in the AWS Cognito
 
 *IMPORTANT: if your users table has a password field you are not going to need this anymore. What you want to do is set this field to be nullable, so that users can be created without passwords. From now on, Passwords are stored in Cognito.
 
-Any additional registration data you have, for example `firstname`, `lastname` needs to be added in 
-[cognito.php](/config/cognito.php) cognito_user_fields config to be pushed to Cognito. Otherwise they are only stored locally 
-and are not available if you want to use Single Sign On's.*
+Add any extra registration fields you want to store in Cognito, such as `firstname` and `lastname`, to `cognito_user_fields` in your application's `config/cognito.php`. Other fields stay in your application's database and are unavailable through Cognito single sign-on.*
 
 
 ## Middleware configuration for API Routes
